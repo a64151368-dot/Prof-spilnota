@@ -84,6 +84,19 @@ a.it:hover .go{background:var(--c);color:#fff}
 .pol.t1{transform:rotate(-4deg)}.pol.t2{transform:rotate(3deg)}.pol.t3{transform:rotate(-2deg)}
 .pol .fbm{position:relative;font-family:var(--caps);font-size:30px;color:#fff;margin-top:6px}
 
+/* публікація про мій досвід */
+.pol.post{width:236px;flex:none}
+.pol.post .pic{aspect-ratio:4/3;background:linear-gradient(150deg,#C9BDFF,#A793FF)}
+.post .ttl{display:block;margin:0 12px;padding:10px 10px 11px;background:#fff;border-radius:8px;font-family:var(--round);font-weight:800;font-size:15px;line-height:1.22;color:var(--ink)}
+.post .ttl i{font-style:normal;color:var(--violet-d)}
+.post .chip{display:block;width:max-content;margin:9px auto 0;padding:3px 12px;border-radius:999px;background:var(--violet-d);color:#fff;font-family:var(--round);font-weight:800;font-size:12.5px;line-height:1.3}
+.side{display:grid;gap:4px;max-width:150px}
+.mfb{max-height:72vh;overflow:auto;-webkit-overflow-scrolling:touch;background:#fff}
+.mbox .mfb iframe{display:block;margin:0 auto;aspect-ratio:auto;max-height:none;max-width:100%;background:#fff}
+@media (max-width:480px){.modal .mbox{padding-left:4px;padding-right:4px}.modal .mhead{padding:0 8px}}
+.mlink{justify-self:center;padding:4px 18px 6px;border:2.5px solid var(--ink);border-radius:999px;background:var(--sun);color:var(--ink);font-family:var(--hand);font-weight:700;font-size:24px;text-decoration:none}
+.mlink:hover{background:var(--orange-d);color:#fff}
+
 /* анімації */
 .spin{animation:spin 26s linear infinite;transform-origin:80px 80px}
 .swing{animation:swing 2.6s ease-in-out infinite alternate;transform-origin:70px 10px}
@@ -111,7 +124,7 @@ a.it:hover .go{background:var(--c);color:#fff}
 /* дошка із заголовком, що пишеться крейдою */
 .board{position:fixed;z-index:4;top:0;left:0;right:0;padding-top:calc(8px + env(safe-area-inset-top,0px));padding-bottom:22px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));pointer-events:none;
   background:linear-gradient(#fff 72%,rgba(255,255,255,0));display:grid;place-items:center}
-.chalkline{position:relative;height:1.25em;font-family:var(--hand);font-weight:700;font-size:clamp(28px,6.6vw,58px);line-height:1.25;color:#4632C8;white-space:nowrap}
+.chalkline{position:relative;height:1.25em;font-family:var(--hand);font-weight:700;font-size:clamp(26px,min(6.6vw,7vh),58px);line-height:1.25;color:#4632C8;white-space:nowrap}
 .chalkline .tx{display:block}
 .chalkline .tx span{opacity:0;display:inline-block;white-space:pre;transform:translateY(2px) scale(.9);transition:opacity .12s,transform .16s}
 .chalkline .tx span.on{opacity:1;transform:none}
@@ -120,7 +133,32 @@ a.it:hover .go{background:var(--c);color:#fff}
 .chalk{position:absolute;left:0;top:0;width:.5em;height:1.7em;transform-origin:50% 100%;transition:left .1s linear,top .3s,transform .12s;filter:drop-shadow(0 4px 4px rgba(0,0,0,.35))}
 .rag{position:absolute;top:50%;left:0;width:1.9em;height:1.5em;margin-top:-.75em;opacity:0;filter:drop-shadow(0 6px 6px rgba(0,0,0,.4))}
 .smear{position:absolute;left:0;top:18%;height:64%;width:0;border-radius:40px;background:rgba(70,50,200,.10);filter:blur(5px);opacity:0}
-@media (prefers-reduced-motion:reduce){.spin,.spin2,.swing,.bob,.tw{animation:none}.pol{transition:none}}
+/* спокійна карта: тло не рухається, увага на гілках */
+.spin,.spin2,.swing,.bob,.tw{animation:none}
+.doodle,.f{opacity:.3;transition:opacity .35s}
+.world.fly{transition:transform .5s cubic-bezier(.3,.7,.2,1)}
+.cl{cursor:zoom-in;transition:opacity .35s}
+.cl h2{border-radius:12px}
+.cl:not(.on):hover h2{background:#FFF3D6}
+.cl .it.long small{display:none}
+.cl.on .it.long small{display:block}
+.cl.on{cursor:default}
+.core,.hub,.br{transition:opacity .35s}
+.world.focus .cl:not(.on){opacity:.16}
+.world.focus .core,.world.focus .hub,.world.focus .br{opacity:.2}
+.world.focus .doodle,.world.focus .f{opacity:.06}
+/* «що це?»: короткий опис спільноти для охочих */
+.what{justify-self:start;margin-top:8px;padding:3px 20px 7px;border:3px solid var(--ink);border-radius:999px;background:var(--sun);color:var(--ink);font-family:var(--hand);font-weight:700;font-size:34px;line-height:1;cursor:pointer;pointer-events:auto;transition:opacity .35s}
+.what:hover{background:#fff}
+.cl.r .what{justify-self:end}
+.hub .what{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:6px;white-space:nowrap}
+.world.focus .cl:not(.on),.world.focus .hub .what{pointer-events:none}
+.minfo{padding:4px 10px 8px;font-family:var(--round);font-weight:600;font-size:18px;line-height:1.5;color:var(--ink)}
+.minfo p{margin:0 0 12px;max-width:60ch}
+.minfo .me{padding:10px 14px;border-radius:12px;background:#FFF3D6;font-weight:700}
+.modal.info .mbox{width:min(620px,100%);transform:none;max-height:100%;overflow:auto}
+.hint{font-family:var(--round);font-weight:700;font-size:15px;line-height:1.3;color:var(--muted);text-align:center}
+@media (prefers-reduced-motion:reduce){.world.fly{transition:none}.spin,.spin2,.swing,.bob,.tw{animation:none}.pol{transition:none}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter></svg>
@@ -132,7 +170,7 @@ a.it:hover .go{background:var(--c);color:#fff}
   <div class="core">
     <div class="winwrap">
       <svg class="halo" viewBox="0 0 700 380" aria-hidden="true"><g><ellipse class="spin2" cx="350" cy="190" rx="336" ry="176" fill="none" stroke="#FFC23D" stroke-width="5" stroke-dasharray="3 16" stroke-linecap="round"/></g><g class="tw"><path d="M640 54q3 15 18 18-15 3-18 18-3-15-18-18 15-3 18-18z" fill="#FFC23D" stroke="#2B2340" stroke-width="2"/></g><g class="tw"><path d="M56 286q3 12 14 14-11 3-14 14-3-11-14-14 11-2 14-14z" fill="#7B61FF" stroke="#2B2340" stroke-width="2"/></g></svg>
-      <div class="win"><img src="https://raw.githubusercontent.com/a64151368-dot/Prof-spilnota/main/9276d4b0-31c8-43c4-a6dd-5b3b235bc01f.png" alt="Будівля Вищетарасівського ліцею"></div>
+      <div class="win"><img src="litsei.jpg" alt="Будівля Вищетарасівського ліцею"></div>
     </div>
     <div class="big">ЛІЦЕЙ</div>
     <div class="oval">Вищетарасівський</div>
@@ -140,11 +178,11 @@ a.it:hover .go{background:var(--c);color:#fff}
 
   <div class="hub sup" style="left:690px;top:760px">
     <svg width="230" height="110" viewBox="0 0 220 110" aria-hidden="true"><path d="M150 8L118 76" stroke="#2B2340" stroke-width="4.5" stroke-linecap="round"/><path d="M146 2q15-2 13 10l-6 11q-9 2-13-6z" fill="#FF7B6B" stroke="#2B2340" stroke-width="2.5"/><path d="M18 78Q110 56 202 78Q110 94 18 78z" fill="#7B61FF" stroke="#2B2340" stroke-width="3"/><path d="M40 78Q110 68 180 78" stroke="#FFC23D" stroke-width="3" fill="none"/><path d="M6 96q26-14 52 0t52 0 52 0 52 0" fill="none" stroke="#3D9BE9" stroke-width="4" stroke-linecap="round"/></svg>
-    <b>Освітній СУП</b><span>тьюторство · багато хвиль</span>
+    <b>Освітній СУП</b><span>тьюторство · багато хвиль</span><button class="what" type="button" data-info="sup" aria-label="Що це за спільнота: Освітній СУП">що це?</button>
   </div>
   <div class="hub es" style="left:1725px;top:760px">
     <svg width="112" height="108" viewBox="0 0 120 116" aria-hidden="true"><path d="M60 6L75 40l37 3-28 24 9 37-33-19-33 19 9-37L8 43l37-3z" fill="#FFC23D" stroke="#2B2340" stroke-width="3.5" stroke-linejoin="round"/><circle cx="50" cy="56" r="4" fill="#2B2340"/><circle cx="70" cy="56" r="4" fill="#2B2340"/><path d="M50 68q10 8 20 0" fill="none" stroke="#2B2340" stroke-width="3" stroke-linecap="round"/><circle cx="41" cy="66" r="4.5" fill="#FF7B6B" opacity=".6"/><circle cx="79" cy="66" r="4.5" fill="#FF7B6B" opacity=".6"/></svg>
-    <b>EduStars Circle</b><span>освітяни-новатори</span>
+    <b>EduStars Circle</b><span>спільнота вчителів WINWIN EdTech Center</span><button class="what" type="button" data-info="es" aria-label="Що це за спільнота: EduStars Circle">що це?</button>
   </div>
 
   <section class="cl sup r" data-x="560" data-y="300" data-a="r" data-from="sup">
@@ -160,6 +198,7 @@ a.it:hover .go{background:var(--c);color:#fff}
     <span class="it">«Багаторічної програми стійкості</span>
     <span class="it">для України»</span>
     <span class="it">фонду <em>Education Cannot Wait</em></span>
+    <button class="what" type="button" data-info="ecw" aria-label="Що це за спільнота: Education Cannot Wait">що це?</button>
   </section>
 
   <section class="cl sup r" data-x="430" data-y="990" data-a="r" data-from="sup">
@@ -184,24 +223,36 @@ a.it:hover .go{background:var(--c);color:#fff}
     </div>
   </section>
 
-  <section class="cl es" data-x="1560" data-y="290" data-a="l" data-from="es">
-    <h2><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="#DDEEFD" stroke="#2B2340" stroke-width="3"/><path d="M28 30q10-6 18 2 4 10-6 14-8 4-4 14-10 0-14-12zM58 22q14 2 18 14-8 6-16 0-6-6-2-14zM60 56q14-2 16 10-6 14-16 12-4-10 0-22z" fill="#17A99A" stroke="#2B2340" stroke-width="2"/><ellipse cx="50" cy="50" rx="18" ry="40" fill="none" stroke="#2B2340" stroke-width="1.6" opacity=".5"/></svg>WINWIN EdTech Centre</h2>
+  <section class="cl es" data-c="1440,600,1340,290" data-x="1480" data-y="290" data-a="l" data-from="es">
+    <h2><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="#DDEEFD" stroke="#2B2340" stroke-width="3"/><path d="M28 30q10-6 18 2 4 10-6 14-8 4-4 14-10 0-14-12zM58 22q14 2 18 14-8 6-16 0-6-6-2-14zM60 56q14-2 16 10-6 14-16 12-4-10 0-22z" fill="#17A99A" stroke="#2B2340" stroke-width="2"/><ellipse cx="50" cy="50" rx="18" ry="40" fill="none" stroke="#2B2340" stroke-width="1.6" opacity=".5"/></svg>WINWIN EdTech Center</h2>
     <span class="it">національний центр освітніх технологій</span>
     <span class="it"><em>Мінцифри · МОН · ЮНІСЕФ</em></span>
-    <span class="it">спільнота освітян-новаторів</span>
+    <span class="it">розвиває спільноту <em>EduStars Circle</em></span>
     <a class="it" href="https://edtechcenter.org/" target="_blank" rel="noopener">edtechcenter.org <span class="go">відкрити ↗</span></a>
+    <button class="what" type="button" data-info="ww" aria-label="Що це за спільнота: WINWIN EdTech Center">що це?</button>
   </section>
 
-  <section class="cl es" data-x="1990" data-y="430" data-a="l" data-from="es">
+  <section class="cl es" data-x="1990" data-y="480" data-a="l" data-from="es">
     <h2><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="10" y="18" width="80" height="72" rx="8" fill="#fff" stroke="#2B2340" stroke-width="3"/><path d="M10 26q0-8 8-8h64q8 0 8 8v14H10z" fill="#FF7B6B" stroke="#2B2340" stroke-width="3"/><path d="M30 10v16M70 10v16" stroke="#2B2340" stroke-width="4" stroke-linecap="round"/><text x="50" y="80" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="36" fill="#2B2340">23</text></svg>Перша зустріч</h2>
     <span class="it">23 червня 2026, онлайн</span>
     <span class="it">понад <em>60 учасників</em></span>
     <div class="pols">
-      <figure class="pol t2" style="margin:0;cursor:default"><span class="pic"><img src="https://raw.githubusercontent.com/a64151368-dot/Prof-spilnota/main/728243572_122119022444657693_7924488346098708553_n.jpg" alt="Учасники першої онлайн-зустрічі EduStars Circle на екрані"></span><span class="cap">фото першої зустрічі</span></figure>
+      <figure class="pol t2" style="margin:0;cursor:default"><span class="pic"><img src="persha-zustrich.jpg" alt="Учасники першої онлайн-зустрічі EduStars Circle на екрані"></span><span class="cap">фото першої зустрічі</span></figure>
       <a class="pol t3" href="https://www.facebook.com/share/r/1CHuzyehFw/" target="_blank" rel="noopener" aria-label="Відео першої зустрічі у Facebook, відкриється в новій вкладці">
         <span class="pic"><span style="display:grid;justify-items:center"><span class="pl"><svg viewBox="0 0 20 20"><path d="M3 1.5v17l15-8.5z"/></svg></span><span class="fbm">facebook</span></span></span>
         <span class="cap">відео першої зустрічі ↗</span>
       </a>
+    </div>
+  </section>
+
+  <section class="cl es" data-x="1990" data-y="150" data-a="l" data-from="es" data-c="2010,560,1890,150">
+    <h2><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M12 40v22h16l38 20V20L28 40z" fill="#E4DCFF" stroke="#2B2340" stroke-width="3.5" stroke-linejoin="round"/><path d="M28 62l6 26h13l-5-20" fill="#7B61FF" stroke="#2B2340" stroke-width="3.5" stroke-linejoin="round"/><path d="M76 36q10 15 0 30M86 26q17 25 0 50" fill="none" stroke="#FF7B6B" stroke-width="4" stroke-linecap="round"/></svg>Про мій досвід</h2>
+    <div class="pols">
+      <button class="pol post t3 vbtn" type="button" data-fb="https://www.facebook.com/WINWINEdTechCenterofExcellence/posts/pfbid03XaL7mUp3arS6k8ay86HbasJXbHPmufeBbYLbExnX66evG3nKpVD6Hu82vCc77nZl" data-title="WINWIN EdTech Center про мій досвід" aria-label="Переглянути публікацію WINWIN EdTech Center про досвід Алли Сіянко">
+        <span class="pic"><span><span class="ttl">Як <i>вчителька</i> з Дніпропетровщини створює <i>власні цифрові рішення</i></span><span class="chip">EduStars Circle</span></span></span>
+        <span class="cap">читати публікацію</span>
+      </button>
+      <div class="side"><span class="it">пише <em>WINWIN EdTech Center</em></span><span class="it tag">грудень 2026, Facebook</span></div>
     </div>
   </section>
 
@@ -231,17 +282,17 @@ a.it:hover .go{background:var(--c);color:#fff}
   <section class="cl sup" data-x="800" data-y="292" data-a="l" data-from="sup">
     <h2><svg viewBox="0 0 100 90" aria-hidden="true"><rect x="8" y="22" width="84" height="60" rx="10" fill="#7B61FF" stroke="#2B2340" stroke-width="3"/><path d="M30 22l8-12h24l8 12" fill="#E4DCFF" stroke="#2B2340" stroke-width="3" stroke-linejoin="round"/><circle cx="50" cy="52" r="18" fill="#DDEEFD" stroke="#2B2340" stroke-width="3"/><circle cx="50" cy="52" r="8" fill="#2B2340"/><circle cx="78" cy="34" r="4" fill="#FFC23D"/></svg>Миті тьюторства</h2>
     <div class="pols">
-      <figure class="pol t1 ph" style="margin:0;cursor:default"><span class="pic"><img src="https://raw.githubusercontent.com/a64151368-dot/Prof-spilnota/main/497033341_9514934675291427_8060148763971998839_n.jpg" alt="Учасниця тьюторської програми робить нотатки, на футболці кросворд «тьюторинг»" style="object-position:60% 50%"></span><span class="cap">тьюторинг у дії</span></figure>
-      <figure class="pol t3 ph" style="margin:0;cursor:default"><span class="pic"><img src="https://raw.githubusercontent.com/a64151368-dot/Prof-spilnota/main/%D0%A1%D0%BD%D0%B8%D0%BC%D0%BE%D0%BA%20%D1%8D%D0%BA%D1%80%D0%B0%D0%BD%D0%B0%202024-11-28%20%D0%B2%2021.39.20.png" alt="Вчителька на тлі банера академії тьюторства" style="object-position:50% 30%"></span><span class="cap">я — тьютор</span></figure>
+      <figure class="pol t1 ph" style="margin:0;cursor:default"><span class="pic"><img src="tiutorynh.jpg" alt="Учасниця тьюторської програми робить нотатки, на футболці кросворд «тьюторинг»" style="object-position:60% 50%"></span><span class="cap">тьюторинг у дії</span></figure>
+      <figure class="pol t3 ph" style="margin:0;cursor:default"><span class="pic"><img src="ya-tiutor.jpg" alt="Вчителька на тлі банера академії тьюторства" style="object-position:50% 30%"></span><span class="cap">я — тьютор</span></figure>
     </div>
   </section>
 
   <svg class="doodle" style="left:1010px;top:66px" width="160" height="160" viewBox="0 0 160 160" aria-hidden="true"><g class="spin"><g fill="none" stroke-width="4"><ellipse cx="80" cy="80" rx="70" ry="24" stroke="#7B61FF"/><ellipse cx="80" cy="80" rx="70" ry="24" stroke="#17A99A" transform="rotate(60 80 80)"/><ellipse cx="80" cy="80" rx="70" ry="24" stroke="#FF7B6B" transform="rotate(-60 80 80)"/></g><circle cx="150" cy="80" r="6" fill="#7B61FF"/><circle cx="45" cy="19" r="6" fill="#17A99A"/><circle cx="45" cy="141" r="6" fill="#FF7B6B"/></g><circle cx="80" cy="80" r="13" fill="#FFC23D" stroke="#2B2340" stroke-width="3"/></svg>
   <span class="f" style="left:1215px;top:110px;font-size:56px;transform:rotate(-6deg)">E = mc²</span>
-  <span class="f" style="left:1290px;top:330px;font-size:46px;color:#5B45D6;transform:rotate(5deg)">F = m · a</span>
+  <span class="f" style="left:1238px;top:330px;font-size:46px;color:#5B45D6;transform:rotate(5deg)">F = m · a</span>
   <span class="f" style="left:1290px;top:1110px;font-size:44px;color:#C9651C;transform:rotate(-8deg)">v = s / t</span>
 
-  <svg class="doodle" style="left:2200px;top:70px" width="124" height="136" viewBox="-12 -6 124 136" aria-hidden="true"><path d="M50 10C24 10 12 32 18 52c4 14 16 20 16 36h32c0-16 12-22 16-36 6-20-6-42-32-42z" fill="#FFE27A" stroke="#2B2340" stroke-width="3"/><path d="M40 88V62l10 8 10-8v26" fill="none" stroke="#2B2340" stroke-width="2.5"/><rect x="34" y="88" width="32" height="10" rx="3" fill="#E4DCFF" stroke="#2B2340" stroke-width="3"/><rect x="36" y="98" width="28" height="10" rx="3" fill="#E4DCFF" stroke="#2B2340" stroke-width="3"/><path d="M42 108h16l-4 8h-8z" fill="#2B2340"/><g stroke="#FFC23D" stroke-width="4" stroke-linecap="round"><path d="M10 18l-8-6M90 18l8-6M4 52h-12M96 52h12M50 0v-4"/></g></svg>
+  <svg class="doodle" style="left:1690px;top:50px" width="124" height="136" viewBox="-12 -6 124 136" aria-hidden="true"><path d="M50 10C24 10 12 32 18 52c4 14 16 20 16 36h32c0-16 12-22 16-36 6-20-6-42-32-42z" fill="#FFE27A" stroke="#2B2340" stroke-width="3"/><path d="M40 88V62l10 8 10-8v26" fill="none" stroke="#2B2340" stroke-width="2.5"/><rect x="34" y="88" width="32" height="10" rx="3" fill="#E4DCFF" stroke="#2B2340" stroke-width="3"/><rect x="36" y="98" width="28" height="10" rx="3" fill="#E4DCFF" stroke="#2B2340" stroke-width="3"/><path d="M42 108h16l-4 8h-8z" fill="#2B2340"/><g stroke="#FFC23D" stroke-width="4" stroke-linecap="round"><path d="M10 18l-8-6M90 18l8-6M4 52h-12M96 52h12M50 0v-4"/></g></svg>
 
   <svg class="doodle" style="left:150px;top:110px" width="100" height="140" viewBox="0 0 100 140" aria-hidden="true"><circle cx="50" cy="14" r="8" fill="#FFC23D" stroke="#2B2340" stroke-width="3"/><path d="M46 20L20 128M54 20l26 100" stroke="#2B2340" stroke-width="5" stroke-linecap="round"/><path d="M78 118l4 14-10-8z" fill="#7B61FF" stroke="#2B2340" stroke-width="2"/><path d="M28 80h44" stroke="#2B2340" stroke-width="3"/><path d="M14 136q40 14 72 0" fill="none" stroke="#FF7B6B" stroke-width="3" stroke-dasharray="5 6"/></svg>
   <span class="f" style="left:150px;top:470px;font-size:58px;color:#17A99A;transform:rotate(-7deg)">π ≈ 3,14</span>
@@ -270,13 +321,14 @@ a.it:hover .go{background:var(--c);color:#fff}
 </div>
 
 
-<div class="board" aria-label="Мої спільноти. Де я навчаюся?" role="img">
-  <div class="chalkline" id="chalkline">
+<div class="board">
+  <div class="chalkline" id="chalkline" aria-label="Мої спільноти. Де я навчаюся?" role="img">
     <span class="smear" id="smear"></span>
     <span class="tx" id="tx" aria-hidden="true"></span>
     <svg class="chalk" id="chalk" viewBox="0 0 20 64" aria-hidden="true"><rect x="4" y="2" width="12" height="40" rx="5" fill="#7B61FF" stroke="#2B2340" stroke-width="2"/><rect x="14" y="6" width="3" height="20" rx="1.5" fill="#FFC23D" stroke="#2B2340" stroke-width="1"/><path d="M4 42h12l-1 8H5z" fill="#E4DCFF" stroke="#2B2340" stroke-width="2" stroke-linejoin="round"/><path d="M5 50h10l-5 12z" fill="#F4EFE6" stroke="#2B2340" stroke-width="2" stroke-linejoin="round"/><path d="M8.6 58.5 10 62l1.4-3.5z" fill="#4632C8"/></svg>
     <svg class="rag" id="rag" viewBox="0 0 80 60" aria-hidden="true"><path d="M8 14 Q24 2 42 8 Q60 2 74 12 Q78 30 70 46 Q52 58 34 52 Q16 58 6 44 Q2 28 8 14Z" fill="#B9AEE0" stroke="#2B2340" stroke-width="2.5"/><path d="M16 18 Q30 28 22 44 M40 12 Q48 30 40 50 M60 14 Q56 30 64 44" fill="none" stroke="#8E80C9" stroke-width="2.5" stroke-linecap="round"/><path d="M20 10 Q28 20 26 30" fill="none" stroke="#fff" stroke-width="2" opacity=".6"/></svg>
   </div>
+  <div class="hint" id="hint" aria-live="polite">Натисніть на гілку, щоб роздивитися ближче</div>
 </div>
 <div class="ctrl">
   <button type="button" id="zOut" aria-label="Зменшити">−</button>
@@ -285,9 +337,12 @@ a.it:hover .go{background:var(--c);color:#fff}
 </div>
 <div class="modal" id="modal" hidden>
   <div class="mbox" role="dialog" aria-modal="true" aria-labelledby="mTitle">
-    <div class="mhead"><b id="mTitle"></b><button type="button" id="mClose" aria-label="Закрити відео">×</button></div>
+    <div class="mhead"><b id="mTitle"></b><button type="button" id="mClose" aria-label="Закрити">×</button></div>
     <video id="mVideo" controls playsinline preload="none"></video>
     <iframe id="mYt" title="Відео YouTube" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen hidden></iframe>
+    <div class="mfb" id="mFb" hidden></div>
+    <div class="minfo" id="mInfo" hidden></div>
+    <a class="mlink" id="mLink" target="_blank" rel="noopener" hidden>відкрити у Facebook ↗</a>
   </div>
 </div>
 
@@ -328,6 +383,7 @@ function draw(){
     var dx=x-h[0],dy=y-h[1],len=Math.hypot(dx,dy),k=i%2?1:-1;
     var c1=[h[0]+dx*.35-dy*.18*k,h[1]+dy*.35+dx*.07*k];
     var c2=[x+dir*Math.min(180,len*.4),y];
+    if(c.dataset.c){var q=c.dataset.c.split(',').map(Number);c1=[q[0],q[1]];c2=[q[2],q[3]];}
     s+=stroke([h,c1,c2,[x,y]],20,8,COL[g][i%2],.08);
     var hw=c._hw-6;
     s+=stroke([[x+dir*2,y],[x-dir*hw*.33,y+3],[x-dir*hw*.66,y-2],[x-dir*hw,y+1]],8,2.5,COL[g][1],0);
@@ -338,13 +394,33 @@ function draw(){
 var view={x:0,y:0,s:1};
 function apply(){world.style.transform='translate('+view.x+'px,'+view.y+'px) scale('+view.s+')';}
 function topH(){var b=document.querySelector(".board");return b?b.getBoundingClientRect().bottom+12:0}
-function fit(){var Sw=stage.clientWidth,Sh=stage.clientHeight,T=topH(),s=Math.min((Sw-24)/W,(Sh-70-T)/H);view.s=s;view.x=(Sw-W*s)/2;view.y=T+(Sh-70-T-H*s)/2;apply();}
+function fit(){var Sw=stage.clientWidth,Sh=stage.clientHeight,T=topH(),B=Sw>700?12:70,s=Math.min((Sw-24)/W,(Sh-B-T)/H);view.s=s;view.x=(Sw-W*s)/2;view.y=T+(Sh-B-T-H*s)/2;apply();}
 function start(){
   var Sw=stage.clientWidth,Sh=stage.clientHeight;
   fit();
-  if(view.s<.3){var T=topH();view.s=.36;view.x=Sw/2-CORE[0]*view.s;view.y=T+(Sh-T)/2-(CORE[1]-60)*view.s;apply();}
+  if(Sw<=700&&view.s<.3){var T=topH();view.s=.36;view.x=Sw/2-CORE[0]*view.s;view.y=T+(Sh-T)/2-(CORE[1]-60)*view.s;apply();}
 }
 function zoomAt(f,cx,cy){var s=Math.max(.12,Math.min(2.2,view.s*f));f=s/view.s;view.x=cx-(cx-view.x)*f;view.y=cy-(cy-view.y)*f;view.s=s;apply();}
+
+/* натиснули гілку: вона наближається, решта карти блідне */
+var hint=document.getElementById('hint'),H0=hint.textContent,cur=null,flyT;
+function fly(){world.classList.add('fly');clearTimeout(flyT);flyT=setTimeout(function(){world.classList.remove('fly')},560);}
+function focusOn(c){
+  if(cur)cur.classList.remove('on');
+  cur=c;c.classList.add('on');world.classList.add('focus');hint.textContent='Натисніть поза гілкою, щоб побачити всю карту';
+  var Sw=stage.clientWidth,Sh=stage.clientHeight,T=topH(),w=c.offsetWidth,h=c.offsetHeight,s=Math.min((Sw-36)/w,(Sh-T-84)/h,1.7);
+  fly();view.s=s;view.x=(Sw-w*s)/2-c.offsetLeft*s;view.y=T+(Sh-T-76-h*s)/2-c.offsetTop*s;apply();
+}
+function blurC(){if(!cur)return;cur.classList.remove('on');cur=null;world.classList.remove('focus');hint.textContent=H0;fly();start();}
+cls.forEach(function(c){
+  var h=c.querySelector('h2');h.tabIndex=0;h.setAttribute('role','button');
+  h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();focusOn(c);}});
+});
+stage.addEventListener('click',function(e){
+  if(e.target.closest('a,button'))return;
+  var c=e.target.closest('.cl');
+  if(c){if(c!==cur)focusOn(c);}else blurC();
+});
 
 var pts={},moved=false,last=null,pinch=null;
 stage.addEventListener('pointerdown',function(e){
@@ -366,13 +442,39 @@ stage.addEventListener('click',function(e){if(moved){e.preventDefault();e.stopPr
 stage.addEventListener('wheel',function(e){e.preventDefault();zoomAt(Math.exp(-e.deltaY*.0015),e.clientX,e.clientY);},{passive:false});
 document.getElementById('zIn').onclick=function(){zoomAt(1.3,stage.clientWidth/2,stage.clientHeight/2)};
 document.getElementById('zOut').onclick=function(){zoomAt(.77,stage.clientWidth/2,stage.clientHeight/2)};
-document.getElementById('fit').onclick=fit;
+document.getElementById('fit').onclick=function(){if(cur)blurC();else{fly();fit();}};
 
 var modal=document.getElementById('modal'),mv=document.getElementById('mVideo');
-var yt=document.getElementById('mYt');
+var yt=document.getElementById('mYt'),fb=document.getElementById('mFb'),fl=document.getElementById('mLink');
+/* тексти описів: [назва, що це, моя роль, адреса, напис на кнопці] */
+var INFO={
+ sup:['Освітній СУП','Скорочено від «освітній супровід». Учні 5–11 класів безкоштовно надолужують пропущене на онлайн-заняттях із тьюторами та менторами. Навчання триває «хвилями» по кілька тижнів. Проєкт веде ГО «Навчай для України» за підтримки ЮНІСЕФ.','тьюторка з математики, 2024–2026','https://mon.gov.ua/news/osvitnii-sup-bezkoshtovni-dodatkovi-zaniattia-za-shkilnoiu-prohramoiu','докладніше на сайті МОН ↗'],
+ es:['EduStars Circle','Спільнота вчителів з усієї України, які пробують на уроках цифрові інструменти й ШІ та діляться досвідом із колегами. Її розвиває WINWIN EdTech Center.','учасниця спільноти','https://www.facebook.com/WINWINEdTechCenterofExcellence','сторінка Центру у Facebook ↗'],
+ ww:['WINWIN EdTech Center','Національний центр освітніх технологій. Досліджує цифрові рішення для навчання, перевіряє їх на практиці й допомагає поширювати найкращі. Його запустили Мінцифри та МОН разом із міжнародними партнерами.','учасниця його спільноти EduStars Circle','https://edtechcenter.org/','сайт Центру ↗'],
+ ecw:['Education Cannot Wait','У перекладі «Освіта не може чекати». Це глобальний фонд ООН, який підтримує навчання дітей під час війн і криз.','учасниця «Багаторічної програми стійкості для України»','https://www.educationcannotwait.org/','сайт фонду (англійською) ↗']
+};
+var mi=document.getElementById('mInfo');
+[].forEach.call(document.querySelectorAll('.what'),function(b){b.addEventListener('click',function(){
+  var d=INFO[b.dataset.info],p=document.createElement('p'),m=document.createElement('p');
+  p.textContent=d[1];m.className='me';m.textContent='Я тут: '+d[2];mi.replaceChildren(p,m);
+  document.getElementById('mTitle').textContent=d[0];
+  mv.pause();mv.hidden=yt.hidden=fb.hidden=true;mi.hidden=fl.hidden=false;fl.href=d[3];fl.textContent=d[4];
+  modal.classList.add('info');modal.hidden=false;document.getElementById('mClose').focus();
+});});
+function openFb(b){
+  fl.textContent='відкрити у Facebook ↗';
+  mv.pause();mv.hidden=true;yt.hidden=true;yt.src='about:blank';fb.hidden=false;fl.hidden=false;fl.href=b.dataset.fb;modal.hidden=false;
+  var w=Math.max(350,Math.min(500,fb.clientWidth)),f=document.createElement('iframe');
+  f.width=w;f.height=w<500?690:730;f.style.width=w+'px';f.style.height=f.height+'px';f.title=b.dataset.title;
+  f.allow='encrypted-media; picture-in-picture; web-share';f.allowFullscreen=true;
+  f.src='https://www.facebook.com/plugins/post.php?href='+encodeURIComponent(b.dataset.fb)+'&show_text=true&width='+w;
+  fb.replaceChildren(f);
+}
 mv.addEventListener('error',function(){if(mv.dataset.fb){var f=mv.dataset.fb;mv.dataset.fb='';mv.src=f;var p=mv.play();if(p&&p.catch)p.catch(function(){});}});
 [].forEach.call(document.querySelectorAll('.vbtn'),function(b){b.addEventListener('click',function(){
   document.getElementById('mTitle').textContent=b.dataset.title;
+  if(b.dataset.fb){openFb(b);document.getElementById('mClose').focus();return;}
+  fb.hidden=true;fl.hidden=true;fb.replaceChildren();
   if(b.dataset.yt){
     mv.pause();mv.hidden=true;yt.hidden=false;
     yt.src='https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&rel=0&playsinline=1';
@@ -384,10 +486,10 @@ mv.addEventListener('error',function(){if(mv.dataset.fb){var f=mv.dataset.fb;mv.
   }
   document.getElementById('mClose').focus();
 });});
-function closeV(){mv.pause();yt.src='about:blank';modal.hidden=true;}
+function closeV(){mv.pause();yt.src='about:blank';fb.replaceChildren();mi.hidden=true;modal.classList.remove('info');modal.hidden=true;}
 document.getElementById('mClose').onclick=closeV;
 modal.addEventListener('click',function(e){if(e.target===modal)closeV()});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!modal.hidden)closeV()});
+document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;if(!modal.hidden)closeV();else blurC();});
 
 
 /* заголовок крейдою: пишемо, витираємо ганчіркою, знову */
@@ -413,28 +515,15 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!modal.hidd
         var ch=TEXT[i];
         await wait(ch===' '?140:(ch==='.'||ch==='?')?520:85+Math.random()*80);
       }
-      chalkAt(spans.length-1,true);await wait(1700);
-      chalk.style.opacity=0;
-      /* ганчірка */
-      var w=tx.offsetWidth,start=-rag.offsetWidth,end=w+10,dur=1300,t0=performance.now();
-      rag.style.opacity=1;smear.style.opacity=1;
-      for(;;){
-        await frame();var p=Math.min(1,(performance.now()-t0)/dur),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
-        var x=start+(end-start)*e,wob=Math.sin(p*Math.PI*6)*8;
-        rag.style.left=x+'px';rag.style.transform='translateY('+wob*.4+'px) rotate('+wob+'deg)';
-        var cut=Math.max(0,x+rag.offsetWidth*.6);
-        tx.style.clipPath='inset(0 0 0 '+cut+'px)';smear.style.width=Math.min(w,cut)+'px';
-        if(p>=1)break;
-      }
-      rag.style.opacity=0;smear.style.transition='opacity 1.2s';smear.style.opacity=0;
-      await wait(900);
+      chalkAt(spans.length-1,true);await wait(900);
+      chalk.style.transition='opacity .6s';chalk.style.opacity=0;return;
     }
   }
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(loop);else loop();
 })();
 function init(){placeClusters();draw();start();}
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(init);else init();
-var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(fit,150)});
+var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){if(cur)focusOn(cur);else start();},150)});
 })();
 </script>
 
